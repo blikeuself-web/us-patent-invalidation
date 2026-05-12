@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>美国专利无效途径分析</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (Electric Studio)
+           =========================================== */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-white: #ffffff;
+            --accent-blue: #4361ee;
+            --accent-light: #8899f0;
+            --text-dark: #0a0a0a;
+            --text-light: #ffffff;
+            --text-muted: #6b7280;
+
+            --font-display: 'Manrope', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+
+            --title-size: clamp(1.5rem, 5vw, 4rem);
+            --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+            --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+            --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+            --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+            --slide-padding: clamp(1rem, 4vw, 4rem);
+            --content-gap: clamp(0.5rem, 2vw, 2rem);
+            --element-gap: clamp(0.25rem, 1vw, 1rem);
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-fast: 0.3s;
+            --duration-normal: 0.5s;
+        }
+
+        /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           =========================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+            font-family: var(--font-body);
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+            padding: var(--slide-padding);
+        }
+
+        .card, .container, .content-box {
+            max-width: min(90vw, 1000px);
+            max-height: min(80vh, 700px);
+        }
+
+        .feature-list, .bullet-list {
+            gap: clamp(0.4rem, 1vh, 1rem);
+            list-style: none;
+        }
+
+        .feature-list li, .bullet-list li {
+            font-size: var(--body-size);
+            line-height: 1.4;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+        }
+
+        img, .image-container {
+            max-width: 100%;
+            max-height: min(50vh, 400px);
+            object-fit: contain;
+        }
+
+        /* ===========================================
+           RESPONSIVE BREAKPOINTS
+           =========================================== */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+                --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+                --h2-size: clamp(1rem, 3vw, 1.75rem);
+            }
+        }
+
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+                --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+                --title-size: clamp(1.1rem, 4vw, 2rem);
+                --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+            }
+            .nav-dots, .keyboard-hint, .decorative { display: none; }
+        }
+
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.4rem, 2vw, 1rem);
+                --title-size: clamp(1rem, 3.5vw, 1.5rem);
+                --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+                --body-size: clamp(0.65rem, 1vw, 0.85rem);
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        /* ===========================================
+           ELECTRIC STUDIO: SPLIT PANEL LAYOUT
+           =========================================== */
+        .slide.title-slide {
+            background: var(--bg-white);
+            flex-direction: row;
+        }
+
+        .slide.title-slide .panel-dark {
+            flex: 1;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: var(--slide-padding);
+            position: relative;
+        }
+
+        .slide.title-slide .panel-dark::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-blue);
+        }
+
+        .slide.title-slide .panel-light {
+            flex: 1;
+            background: var(--bg-white);
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: var(--slide-padding);
+            position: relative;
+        }
+
+        .slide.title-slide .panel-light .brand-mark {
+            position: absolute;
+            top: var(--slide-padding);
+            right: var(--slide-padding);
+            width: clamp(40px, 5vw, 80px);
+            height: clamp(40px, 5vw, 80px);
+            border: 3px solid var(--accent-blue);
+        }
+
+        .slide.title-slide .panel-dark .brand-mark {
+            position: absolute;
+            bottom: var(--slide-padding);
+            left: var(--slide-padding);
+            width: clamp(30px, 3vw, 50px);
+            height: clamp(30px, 3vw, 50px);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .slide.title-slide .title-block {
+            color: var(--text-light);
+            max-width: 80%;
+        }
+
+        .slide.title-slide .title-block h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: var(--title-size);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .slide.title-slide .subtitle-block {
+            color: var(--text-dark);
+            max-width: 80%;
+        }
+
+        .slide.title-slide .subtitle-block p {
+            font-family: var(--font-display);
+            font-weight: 400;
+            font-size: var(--h3-size);
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .slide.title-slide .subtitle-block .accent-line {
+            width: clamp(40px, 5vw, 80px);
+            height: 4px;
+            background: var(--accent-blue);
+            margin-bottom: var(--content-gap);
+        }
+
+        /* ===========================================
+           CONTENT SLIDES
+           =========================================== */
+        .slide.content-slide {
+            background: var(--bg-white);
+        }
+
+        .slide.content-slide .slide-content {
+            max-width: min(86vw, 1100px);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .slide.content-slide h2 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: var(--h2-size);
+            color: var(--text-dark);
+            margin-bottom: clamp(0.3rem, 1vh, 0.6rem);
+            letter-spacing: -0.01em;
+            position: relative;
+        }
+
+        .slide.content-slide h2::before {
+            content: '';
+            display: inline-block;
+            width: clamp(4px, 0.5vw, 6px);
+            height: clamp(20px, 4vh, 36px);
+            background: var(--accent-blue);
+            margin-right: clamp(0.5rem, 1vw, 1rem);
+            vertical-align: text-bottom;
+            border-radius: 2px;
+        }
+
+        .slide.content-slide h3 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--h3-size);
+            color: var(--accent-blue);
+            margin-bottom: var(--element-gap);
+        }
+
+        .slide.content-slide .section-tag {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--small-size);
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--element-gap);
+        }
+
+        /* ===========================================
+           BULLET LIST STYLES
+           =========================================== */
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.3rem, 0.8vh, 0.6rem);
+        }
+
+        .bullet-list li {
+            font-size: var(--body-size);
+            color: var(--text-dark);
+            padding-left: clamp(1rem, 2vw, 1.8rem);
+            position: relative;
+            line-height: 1.45;
+        }
+
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: clamp(0.3rem, 0.8vh, 0.55rem);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+        }
+
+        .bullet-list li strong {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        /* ===========================================
+           TWO-COLUMN COMPARISON
+           =========================================== */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--content-gap);
+        }
+
+        .compare-card {
+            background: #f8f9fc;
+            border-radius: 8px;
+            padding: clamp(1rem, 2vw, 2rem);
+            border-left: 4px solid var(--accent-blue);
+            max-height: min(60vh, 500px);
+            overflow: hidden;
+        }
+
+        .compare-card h4 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--h3-size);
+            color: var(--accent-blue);
+            margin-bottom: var(--element-gap);
+        }
+
+        .compare-card p, .compare-card li {
+            font-size: var(--body-size);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .compare-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .compare-card ul li::before {
+            content: '— ';
+            color: var(--accent-blue);
+        }
+
+        /* ===========================================
+           AGENDA / NUMBERED LIST
+           =========================================== */
+        .agenda-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.5rem, 1.2vh, 0.9rem);
+        }
+
+        .agenda-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: clamp(0.8rem, 2vw, 1.5rem);
+            font-size: var(--body-size);
+            color: var(--text-dark);
+        }
+
+        .agenda-num {
+            flex-shrink: 0;
+            width: clamp(36px, 4vw, 52px);
+            height: clamp(36px, 4vw, 52px);
+            background: var(--accent-blue);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: var(--body-size);
+        }
+
+        /* ===========================================
+           PROS LIST WITH CHECK ICONS
+           =========================================== */
+        .pros-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.3rem, 0.7vh, 0.55rem);
+        }
+
+        .pros-list li {
+            font-size: var(--body-size);
+            color: var(--text-dark);
+            padding-left: clamp(1.2rem, 2.5vw, 2rem);
+            position: relative;
+            line-height: 1.45;
+        }
+
+        .pros-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: 800;
+            font-size: var(--body-size);
+        }
+
+        .cons-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.3rem, 0.7vh, 0.55rem);
+        }
+
+        .cons-list li {
+            font-size: var(--body-size);
+            color: var(--text-dark);
+            padding-left: clamp(1.2rem, 2.5vw, 2rem);
+            position: relative;
+            line-height: 1.45;
+        }
+
+        .cons-list li::before {
+            content: '!';
+            position: absolute;
+            left: 0;
+            color: #ef4444;
+            font-weight: 800;
+            font-size: var(--body-size);
+        }
+
+        /* ===========================================
+           ANIMATIONS (Professional / Subtle)
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition:
+                opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal:nth-child(1) { transition-delay: 0.5s; }
+        .reveal:nth-child(2) { transition-delay: 0.15s; }
+        .reveal:nth-child(3) { transition-delay: 0.25s; }
+        .reveal:nth-child(4) { transition-delay: 0.35s; }
+        .reveal:nth-child(5) { transition-delay: 0.45s; }
+        .reveal:nth-child(6) { transition-delay: 0.55s; }
+        .reveal:nth-child(7) { transition-delay: 0.65s; }
+        .reveal:nth-child(8) { transition-delay: 0.75s; }
+        .reveal:nth-child(9) { transition-delay: 0.85s; }
+
+        /* ===========================================
+           PROGRESS BAR
+           =========================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: var(--accent-blue);
+            z-index: 9999;
+            transition: width 0.2s ease;
+        }
+
+        /* ===========================================
+           NAV DOTS
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.8rem, 2vw, 1.5rem);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(6px, 1vh, 10px);
+            z-index: 9998;
+        }
+
+        .nav-dot {
+            width: clamp(8px, 1vw, 12px);
+            height: clamp(8px, 1vw, 12px);
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: background var(--duration-fast), transform var(--duration-fast);
+        }
+
+        .nav-dot.active {
+            background: var(--accent-blue);
+            transform: scale(1.4);
+        }
+
+        /* ===========================================
+           KEYBOARD HINT (shown on first slide only)
+           =========================================== */
+        .keyboard-hint {
+            position: fixed;
+            bottom: var(--slide-padding);
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: var(--small-size);
+            color: rgba(0,0,0,0.3);
+            z-index: 9997;
+            transition: opacity 0.5s ease;
+        }
+
+        /* ===========================================
+           DARK SLIDE VARIANT
+           =========================================== */
+        .slide.dark-slide {
+            background: var(--bg-dark);
+        }
+
+        .slide.dark-slide h2 {
+            color: var(--text-light);
+        }
+
+        .slide.dark-slide h2::before {
+            background: var(--accent-light);
+        }
+
+        .slide.dark-slide .section-tag {
+            color: var(--accent-light);
+        }
+
+        .slide.dark-slide .bullet-list li {
+            color: #d1d5db;
+        }
+
+        .slide.dark-slide .bullet-list li::before {
+            background: var(--accent-light);
+        }
+
+        .slide.dark-slide .bullet-list li strong {
+            color: var(--accent-light);
+        }
+
+        .slide.dark-slide .compare-card {
+            background: #1a1a1a;
+            border-left-color: var(--accent-light);
+        }
+
+        .slide.dark-slide .compare-card h4 {
+            color: var(--accent-light);
+        }
+
+        .slide.dark-slide .compare-card p,
+        .slide.dark-slide .compare-card li,
+        .slide.dark-slide .compare-card {
+            color: #d1d5db;
+        }
+
+        .slide.dark-slide .pros-list li,
+        .slide.dark-slide .cons-list li {
+            color: #d1d5db;
+        }
+
+        .slide.dark-slide .nav-dot {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .slide.dark-slide .nav-dot.active {
+            background: var(--accent-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation Dots -->
+    <nav class="nav-dots" id="navDots"></nav>
+
+    <!-- Keyboard Hint -->
+    <p class="keyboard-hint" id="keyHint">← → 键翻页  ·  点击右侧圆点跳转</p>
+
+    <!-- ===========================================
+         SLIDE 1: TITLE
+         =========================================== -->
+    <section class="slide title-slide">
+        <div class="panel-dark">
+            <div class="brand-mark"></div>
+            <div class="title-block reveal">
+                <h1>美国专利<br>无效途径分析</h1>
+            </div>
+        </div>
+        <div class="panel-light">
+            <div class="brand-mark"></div>
+            <div class="subtitle-block reveal">
+                <div class="accent-line"></div>
+                <p>US Patent Invalidation<br>Procedures & Strategies</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 2: AGENDA
+         =========================================== -->
+    <section class="slide content-slide" data-dark="false">
+        <div class="slide-content">
+            <h2 class="reveal">目录</h2>
+            <ul class="agenda-list" style="margin-top: var(--content-gap);">
+                <li class="reveal">
+                    <span class="agenda-num">01</span>
+                    <span><strong>美国专利纠纷概述</strong> — 在美纠纷应对背景</span>
+                </li>
+                <li class="reveal">
+                    <span class="agenda-num">02</span>
+                    <span><strong>美国专利无效程序</strong> — USPTO程序类型、EPR、PGR与IPR</span>
+                </li>
+                <li class="reveal">
+                    <span class="agenda-num">03</span>
+                    <span><strong>特殊规定介绍</strong> — 禁反言、立案审核、权利要求修改</span>
+                </li>
+                <li class="reveal">
+                    <span class="agenda-num">04</span>
+                    <span><strong>运用分析</strong> — PTAB/IPR优劣势与考量要点</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 3: 一、美国专利纠纷概述
+         =========================================== -->
+    <section class="slide content-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 01</span>
+            <h2 class="reveal">美国专利纠纷概述</h2>
+            <ul class="bullet-list reveal" style="max-width: min(80vw, 800px);">
+                <li>美国是全球专利诉讼最活跃的司法管辖区之一</li>
+                <li>专利纠纷涉及<strong>联邦地区法院</strong>、<strong>国际贸易委员会（ITC）</strong>及<strong>美国专利商标局（USPTO）</strong>等多个平台</li>
+                <li>应对在美专利纠纷，除了直接应诉，还可以通过<strong>专利无效程序</strong>进行反击</li>
+                <li>正确选择和运用无效途径，是控制诉讼成本和风险的关键策略</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 4: 二(1) USPTO无效程序类型
+         =========================================== -->
+    <section class="slide content-slide dark-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 02 — 程序类型</span>
+            <h2 class="reveal">USPTO 无效程序类型</h2>
+            <div class="grid reveal" style="grid-template-columns: repeat(2, 1fr); margin-top: var(--content-gap);">
+                <div class="compare-card">
+                    <h4>单方再审（EPR）</h4>
+                    <p>Ex Parte Reexamination<br>任何人可在专利权有效期内提出，证据限于专利和公开文献</p>
+                </div>
+                <div class="compare-card">
+                    <h4>授权后复审（PGR）</h4>
+                    <p>Post Grant Review<br>专利授权后9个月内提出，可基于任何无效理由</p>
+                </div>
+                <div class="compare-card">
+                    <h4>多方复审（IPR）</h4>
+                    <p>Inter Partes Review<br>最常用的无效程序，仅限102/103条理由</p>
+                </div>
+                <div class="compare-card">
+                    <h4>商业方法授权后复审</h4>
+                    <p>Covered Business Method Review<br>针对商业方法专利，已于2020年失效</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 5: 二(2) 单方再审程序 EPR
+         =========================================== -->
+    <section class="slide content-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 02 — 单方再审</span>
+            <h2 class="reveal">单方再审程序（EPR）</h2>
+            <ul class="bullet-list reveal" style="max-width: min(80vw, 800px);">
+                <li>指<strong>只有一方参与</strong>，对于已经批准的专利进行重新审查的程序</li>
+                <li>可由<strong>任何人</strong>（第三方、专利权人、USPTO）在专利批准后、专利权有效期内的任何时间提出</li>
+                <li>证据形式上仅限于<strong>公开的专利</strong>或者是<strong>发表的文献</strong></li>
+                <li>挑战理由仅限于法案<strong>第102条</strong>（新颖性）及<strong>第103条</strong>（创造性）</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 6: 二(2)续 EPR 特色
+         =========================================== -->
+    <section class="slide content-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 02 — 单方再审</span>
+            <h2 class="reveal">单方再审程序 — 特色</h2>
+            <div class="compare-grid reveal" style="margin-top: var(--content-gap);">
+                <div class="compare-card">
+                    <h4>优势</h4>
+                    <ul>
+                        <li>任何人都能提出，没有提出主体的限制</li>
+                        <li>可在专利权有效期内的任何时间提出</li>
+                        <li>程序相对简单，成本较低</li>
+                    </ul>
+                </div>
+                <div class="compare-card">
+                    <h4>局限</h4>
+                    <ul>
+                        <li>提出后请求人在审理过程中参与度极低</li>
+                        <li>不参与实质性审理过程</li>
+                        <li>证据和理由范围受限</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 7: 二(3) PGR与IPR的区别
+         =========================================== -->
+    <section class="slide content-slide dark-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 02 — 对比</span>
+            <h2 class="reveal">PGR 与 IPR 的核心区别</h2>
+            <div class="compare-grid reveal" style="margin-top: var(--content-gap);">
+                <div class="compare-card">
+                    <h4>PGR 授权后复审</h4>
+                    <ul>
+                        <li>授权后<strong>9个月内</strong>提出</li>
+                        <li>可基于<strong>任何</strong>专利法规定的无效理由</li>
+                        <li>审查范围更广</li>
+                        <li>标准："至少一个权利要求被无效的<strong>可能性较大</strong>"</li>
+                    </ul>
+                </div>
+                <div class="compare-card">
+                    <h4>IPR 多方复审</h4>
+                    <ul>
+                        <li>授权<strong>9个月后</strong>或PGR结束后提出</li>
+                        <li>仅限<strong>102条与103条</strong>（新颖性/创造性）</li>
+                        <li>审查范围相对有限</li>
+                        <li>标准："请求人有<strong>合理可能性</strong>占据优势"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 8: 三(1) 禁反言
+         =========================================== -->
+    <section class="slide content-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 03 — 禁反言</span>
+            <h2 class="reveal">特殊规定：禁反言（Estoppel）</h2>
+
+            <h3 class="reveal" style="margin-top: var(--content-gap);">AIA 第315条</h3>
+            <ul class="bullet-list reveal" style="max-width: min(80vw, 850px);">
+                <li>USPTO对PGR/IPR作出<strong>最终决定</strong>后，申请人及利益相关方不得就<strong>同样的权利要求</strong>，针对已提出或<strong>本可合理提出的无效理由</strong>，再向USPTO提起无效请求</li>
+            </ul>
+
+            <h3 class="reveal" style="margin-top: var(--content-gap);">适用范围</h3>
+            <ul class="bullet-list reveal" style="max-width: min(80vw, 850px);">
+                <li>USPTO的无效程序</li>
+                <li>法院的无效程序</li>
+                <li>国际贸易委员会（ITC）的无效程序</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 9: 三(1)续 禁反言要点
+         =========================================== -->
+    <section class="slide content-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 03 — 禁反言</span>
+            <h2 class="reveal">禁反言 — 关键要点</h2>
+            <ul class="bullet-list reveal" style="max-width: min(80vw, 850px);">
+                <li>提起请求时，<strong>必须指明真实的利益相关的当事人</strong>，不可隐匿</li>
+                <li>若程序<strong>停止</strong>，未作出最终决定，则<strong>不受禁反言原则的限制</strong></li>
+                <li>实务启示：提起IPR前需充分准备，因为一旦最终决定作出，将永久丧失基于"本可提出"理由的挑战机会</li>
+                <li>利益相关方（privies）的范围较宽，需审慎评估</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 10: 三(2) 立案审核
+         =========================================== -->
+    <section class="slide content-slide dark-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 03 — 立案审核</span>
+            <h2 class="reveal">特殊规定：立案审核</h2>
+            <div class="compare-grid reveal" style="margin-top: var(--content-gap);">
+                <div class="compare-card">
+                    <h4>IPR 立案标准</h4>
+                    <ul>
+                        <li>请求书中呈现的信息，在至少一个权利要求的争论中<strong>请求人有合理可能性占据优势</strong></li>
+                        <li>立案结论：<strong>整体性</strong>（全部或全不立案）</li>
+                    </ul>
+                </div>
+                <div class="compare-card">
+                    <h4>PGR 立案标准</h4>
+                    <ul>
+                        <li>至少一个权利要求<strong>被无效的可能性较大</strong>，且对于其他专利而言是<strong>重要的新法律问题</strong></li>
+                        <li>立案结论：<strong>可选部分</strong>（可部分立案）</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="compare-card reveal" style="max-width: min(80vw, 500px); margin-top: var(--element-gap); align-self: flex-start;">
+                <ul>
+                    <li>收到专利权人答复<strong>3个月内</strong>（或答复期限届满后3个月内）作出决定</li>
+                    <li>立案或不予立案的决定是<strong>终局的、不可上诉</strong></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 11: 三(3) 权利要求修改
+         =========================================== -->
+    <section class="slide content-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 03 — 权利要求修改</span>
+            <h2 class="reveal">特殊规定：权利要求修改</h2>
+            <ul class="bullet-list reveal" style="max-width: min(80vw, 850px);">
+                <li><strong>一次修改时机</strong>：可取消被挑战的权利要求；PGR可提出替代权利要求，IPR可提出合理数量的替代权利要求</li>
+                <li><strong>双方同意可增加修改</strong>：为促进和解，专利权人可提出更多修改</li>
+                <li><strong>修改限制</strong>：任何修改不得<strong>扩大权利要求范围</strong>或<strong>引入新的内容</strong></li>
+                <li><strong>最终决定</strong> — 复审证书（Certificate of Reexamination）将：撤销所有权利要求 / 确认所有权利要求 / 授权修改后权利要求并撤销被认定无效的权利要求</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 12: 四(1) 无效途径概览
+         =========================================== -->
+    <section class="slide content-slide dark-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 04 — 运用分析</span>
+            <h2 class="reveal">无效途径与救济概览</h2>
+            <div class="grid reveal" style="grid-template-columns: repeat(3, 1fr); margin-top: var(--content-gap);">
+                <div class="compare-card">
+                    <h4>USPTO / PTAB</h4>
+                    <ul>
+                        <li>IPR / PGR / EPR</li>
+                        <li>行政无效程序</li>
+                        <li>12-18个月结案</li>
+                        <li>专业专利法官审理</li>
+                    </ul>
+                </div>
+                <div class="compare-card">
+                    <h4>联邦地区法院</h4>
+                    <ul>
+                        <li>专利无效反诉</li>
+                        <li>民事诉讼程序</li>
+                        <li>2-3年审理周期</li>
+                        <li>陪审团/法官审理</li>
+                    </ul>
+                </div>
+                <div class="compare-card">
+                    <h4>ITC 国际贸易委员会</h4>
+                    <ul>
+                        <li>337调查</li>
+                        <li>排除令/禁止令</li>
+                        <li>速度快（12-16个月）</li>
+                        <li>无金钱赔偿</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 13: 四(2) PTAB vs 法院 vs ITC
+         =========================================== -->
+    <section class="slide content-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 04 — 对比</span>
+            <h2 class="reveal">PTAB、法院、ITC 三者对比</h2>
+            <div class="compare-grid reveal" style="margin-top: var(--content-gap);">
+                <div class="compare-card">
+                    <h4>共同点</h4>
+                    <ul>
+                        <li>均受禁反言原则约束</li>
+                        <li>均可挑战专利有效性</li>
+                        <li>对同一专利可并行进行</li>
+                    </ul>
+                </div>
+                <div class="compare-card">
+                    <h4>核心差异</h4>
+                    <ul>
+                        <li>PTAB：行政程序，速度快，成本低</li>
+                        <li>法院：司法程序，可获赔偿，周期长</li>
+                        <li>ITC：贸易救济，产品排除，不含赔偿</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 14: 四(3) PTAB-IPR 程序优势
+         =========================================== -->
+    <section class="slide content-slide dark-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 04 — IPR优势</span>
+            <h2 class="reveal">PTAB-IPR 程序的七大优势</h2>
+            <ul class="pros-list reveal" style="max-width: min(80vw, 850px); column-count: 1;">
+                <li>专业知识丰富的专利行政法官（行政专利法官）</li>
+                <li>相对法院更快速 — <strong>12~18个月结案</strong></li>
+                <li>成本相对较低</li>
+                <li>不以"推定有效"为基础 — 标准更有利于请求人</li>
+                <li>优势证据原则（preponderance of evidence）</li>
+                <li>可能具有和解优势</li>
+                <li>联邦地区法院案件潜在的暂停（stay）</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 15: 四(4) PTAB-IPR 考量要点
+         =========================================== -->
+    <section class="slide content-slide">
+        <div class="slide-content">
+            <span class="section-tag reveal">Part 04 — 考量要点</span>
+            <h2 class="reveal">PTAB-IPR 程序运用考量要点</h2>
+            <ul class="cons-list reveal" style="max-width: min(80vw, 850px);">
+                <li><strong>禁反言原则</strong> — 一旦不利决定，永久丧失相关挑战机会</li>
+                <li><strong>无效理由的局限性</strong> — 仅限102条和103条</li>
+                <li><strong>证据形式的局限性</strong> — 限于专利和公开文献</li>
+                <li><strong>涉诉时提起IPR的紧急性</strong> — 须在诉状送达后1年内提出</li>
+                <li><strong>申请文件的高质量要求</strong> — 必须在请求书中充分呈现证据</li>
+                <li><strong>请求人发表意见机会相对较少</strong></li>
+                <li><strong>判决通常滞后于ITC裁定</strong>，无效结论的影响力待定</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 16: CLOSING
+         =========================================== -->
+    <section class="slide title-slide">
+        <div class="panel-dark">
+            <div class="brand-mark"></div>
+            <div class="title-block reveal">
+                <h1 style="font-size: var(--h2-size);">谢谢</h1>
+                <p style="font-size: var(--body-size); opacity: 0.6; margin-top: var(--element-gap);">THANK YOU</p>
+            </div>
+        </div>
+        <div class="panel-light">
+            <div class="brand-mark"></div>
+            <div class="subtitle-block reveal">
+                <div class="accent-line"></div>
+                <p>美国专利无效途径分析<br><span style="font-size: var(--small-size); color: var(--text-muted);">US Patent Invalidation Procedures & Strategies</span></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentSlide = 0;
+                this.navDotsContainer = document.getElementById('navDots');
+                this.progressBar = document.getElementById('progressBar');
+                this.keyHint = document.getElementById('keyHint');
+                this.totalSlides = this.slides.length - 1;
+
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupWheelNav();
+                this.setupTouchNav();
+                this.setupProgressBar();
+                this.setupNavDots();
+                this.setupKeyHint();
+            }
+
+            setupIntersectionObserver() {
+                const options = { root: null, threshold: 0.5 };
+                this.observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            const idx = Array.from(this.slides).indexOf(entry.target);
+                            if (idx >= 0) this.currentSlide = idx;
+                            this.updateNavDots();
+                            this.updateProgressBar();
+                        }
+                    });
+                }, options);
+                this.slides.forEach(slide => this.observer.observe(slide));
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                        e.preventDefault();
+                        this.goNext();
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                        e.preventDefault();
+                        this.goPrev();
+                    } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        this.goTo(0);
+                    } else if (e.key === 'End') {
+                        e.preventDefault();
+                        this.goTo(this.slides.length - 1);
+                    }
+                });
+            }
+
+            setupWheelNav() {
+                let wheelTimeout;
+                document.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    if (wheelTimeout) return;
+                    wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 800);
+                    if (e.deltaY > 0) this.goNext();
+                    else this.goPrev();
+                }, { passive: false });
+            }
+
+            setupTouchNav() {
+                let startY = 0;
+                document.addEventListener('touchstart', (e) => {
+                    startY = e.touches[0].clientY;
+                });
+                document.addEventListener('touchend', (e) => {
+                    const diff = startY - e.changedTouches[0].clientY;
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) this.goNext();
+                        else this.goPrev();
+                    }
+                });
+            }
+
+            setupProgressBar() {
+                this.updateProgressBar();
+            }
+
+            updateProgressBar() {
+                const pct = (this.currentSlide / this.totalSlides) * 100;
+                this.progressBar.style.width = pct + '%';
+            }
+
+            setupNavDots() {
+                this.navDotsContainer.innerHTML = '';
+                this.slides.forEach((_, idx) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'nav-dot';
+                    dot.addEventListener('click', () => this.goTo(idx));
+                    this.navDotsContainer.appendChild(dot);
+                });
+                this.updateNavDots();
+            }
+
+            updateNavDots() {
+                const dots = this.navDotsContainer.querySelectorAll('.nav-dot');
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === this.currentSlide);
+                });
+            }
+
+            setupKeyHint() {
+                setTimeout(() => {
+                    this.keyHint.style.opacity = '0';
+                    setTimeout(() => { this.keyHint.remove(); }, 500);
+                }, 6000);
+            }
+
+            goNext() {
+                const next = Math.min(this.currentSlide + 1, this.slides.length - 1);
+                this.goTo(next);
+            }
+
+            goPrev() {
+                const prev = Math.max(this.currentSlide - 1, 0);
+                this.goTo(prev);
+            }
+
+            goTo(idx) {
+                this.slides[idx].scrollIntoView({ behavior: 'smooth' });
+                this.currentSlide = idx;
+                this.updateNavDots();
+                this.updateProgressBar();
+            }
+        }
+
+        new SlidePresentation();
+    </script>
+</body>
+</html>
